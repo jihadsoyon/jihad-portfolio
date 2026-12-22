@@ -2,6 +2,7 @@
 
 import AboutContent from "@/components/os/AboutContent";
 import ProjectsContent from "@/components/os/ProjectsContent";
+import ServicesContent from "@/components/os/ServicesContent";
 import SkillsContent from "@/components/os/SkillsContent";
 
 export default function AppContent({ id, projects, caseStudies }) {
@@ -10,6 +11,7 @@ export default function AppContent({ id, projects, caseStudies }) {
     return <ProjectsContent projects={projects} caseStudies={caseStudies} />;
   }
   if (id === "skills") return <SkillsContent />;
+  if (id === "services") return <ServicesContent />;
 
   return (
     <div className="flex h-full items-center justify-center p-8 text-center">

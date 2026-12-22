@@ -1,11 +1,35 @@
 // Service-এর তথ্য। প্রতিটি service-এর inquiry মান contact form-এর inquiry id-র সাথে মিলে।
-// basics তালিকার প্রযুক্তিগুলো "basic" হিসেবে দেখানো হবে, যাতে client-কে ভুল ধারণা না দেয়।
+// price ও timeline শুধু placeholder: নিজের আসল মান দিয়ে বদলাও, না হলে ফাঁকা রাখো (""), card-এ দেখাবে না।
 export const services = [
+  {
+    slug: "full-stack-apps",
+    title: "Full-stack Web Applications",
+    short: "End-to-end MERN and Next.js applications, from database design to a deployed, usable product.",
+    icon: "layers",
+    image: "/images/services/service1.png",
+    price: "$1,200+", // placeholder, confirm
+    timeline: "2–4 Wks", // placeholder, confirm
+    inquiry: "new-project",
+    stack: ["Next.js", "Express.js", "MongoDB", "Better Auth", "Stripe", "Tailwind CSS"],
+    basics: [],
+    includes: [
+      "Architecture planned before the first line of code",
+      "Frontend and backend built together, with shared data contracts",
+      "Authentication, dashboards and user-specific data",
+      "Testing of critical paths before every release",
+      "Deployment and a clear path for future features",
+    ],
+    idealFor: "Founders and teams who want a complete product built by one developer who owns the whole stack.",
+    deliverables: "A working application, source code in your repository and deployment notes.",
+  },
   {
     slug: "frontend-development",
     title: "Frontend Development",
     short: "Fast, responsive interfaces built with React and Next.js, with motion that feels intentional.",
     icon: "layout",
+    image: "/images/services/service2.png",
+    price: "$500+", // placeholder, confirm
+    timeline: "1–2 Wks", // placeholder, confirm
     inquiry: "new-project",
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "shadcn/ui"],
     basics: [],
@@ -24,6 +48,9 @@ export const services = [
     title: "Backend & API Development",
     short: "Secure REST APIs with Node.js, Express and MongoDB, designed so the frontend can grow without friction.",
     icon: "server",
+    image: "/images/services/service3.png",
+    price: "$600+", // placeholder, confirm
+    timeline: "1–2 Wks", // placeholder, confirm
     inquiry: "collaboration",
     stack: ["Node.js", "Express.js", "MongoDB", "REST API", "API Integration"],
     basics: ["PostgreSQL", "Prisma"],
@@ -38,46 +65,51 @@ export const services = [
     deliverables: "Documented API endpoints, environment setup and example requests.",
   },
   {
-    slug: "full-stack-apps",
-    title: "Full-stack Web Applications",
-    short: "End-to-end MERN and Next.js applications, from database design to a deployed, usable product.",
-    icon: "layers",
-    inquiry: "new-project",
-    stack: ["Next.js", "Express.js", "MongoDB", "Better Auth", "Stripe", "Tailwind CSS"],
-    basics: [],
-    includes: [
-      "Architecture planned before the first line of code",
-      "Frontend and backend built together, with shared data contracts",
-      "Authentication, dashboards and user-specific data",
-      "Testing of critical paths before every release",
-      "Deployment and a clear path for future features",
-    ],
-    idealFor: "Founders and teams who want a complete product built by one developer who owns the whole stack.",
-    deliverables: "A working application, source code in your repository and deployment notes.",
-  },
-  {
-    slug: "auth-payments",
-    title: "Authentication, Roles & Payments",
-    short: "Sign-in, role-based access and payment flows that are secure by default and easy to extend.",
+    slug: "auth-roles",
+    title: "Authentication & Roles",
+    short: "Sign-in and role-based access that are secure by default and easy to extend.",
     icon: "shield",
+    image: "/images/services/service4.webp",
+    price: "$350+", // placeholder, confirm
+    timeline: "3–5 Days", // placeholder, confirm
     inquiry: "collaboration",
-    stack: ["Better Auth", "Firebase", "Role-Based Access Control", "Stripe", "SSLCommerz"],
+    stack: ["Better Auth", "Firebase", "Role-Based Access Control"],
     basics: [],
     includes: [
       "Email and social sign-in with secure session handling",
       "Role-based access control for admins, writers and users",
-      "Stripe or SSLCommerz checkout with webhook handling",
       "Protected routes on both frontend and backend",
-      "Clear records of payments and access changes",
+      "Clear records of access changes",
     ],
     idealFor: "Marketplaces, subscription products and platforms with multiple user roles.",
-    deliverables: "Working auth and payment flows, tested with sandbox accounts.",
+    deliverables: "Working sign-in and role-based access, tested with sample accounts.",
+  },
+  {
+    slug: "payments",
+    title: "Payment Integration",
+    short: "Stripe and SSLCommerz payment flows that are secure by default and easy to extend.",
+    icon: "credit",
+    image: "/images/services/service5.png",
+    price: "$300+", // placeholder, confirm
+    timeline: "2–4 Days", // placeholder, confirm
+    inquiry: "collaboration",
+    stack: ["Stripe", "SSLCommerz"],
+    basics: [],
+    includes: [
+      "Stripe or SSLCommerz checkout with webhook handling",
+      "Clear records of payments",
+    ],
+    idealFor: "Products that sell subscriptions, courses or one-time services online.",
+    deliverables: "Working payment flow, tested with sandbox accounts.",
   },
   {
     slug: "ai-integration",
     title: "AI Feature Integration",
     short: "Practical AI features inside your web app, such as assistants, summaries and smart search.",
     icon: "sparkles",
+    image: "/images/services/service6.png",
+    price: "$700+", // placeholder, confirm
+    timeline: "1–2 Wks", // placeholder, confirm
     inquiry: "collaboration",
     stack: ["AI Integration", "API Integration", "Next.js", "Node.js"],
     basics: [],
@@ -96,6 +128,9 @@ export const services = [
     title: "Deployment & Ongoing Support",
     short: "Reliable releases, version control, basic automated checks and steady support after launch.",
     icon: "rocket",
+    image: "/images/services/service7.png",
+    price: "$250/mo", // placeholder, confirm
+    timeline: "Ongoing", // placeholder, confirm
     inquiry: "consultancy",
     stack: ["Git & GitHub", "Jest", "CI/CD"],
     basics: ["Jest", "CI/CD"],
