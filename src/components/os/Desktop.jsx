@@ -33,11 +33,11 @@ function buildLayout(vw, vh) {
 
   return {
     about: centered(areaW, areaH, 1240, 780),
-    projects: centered(areaW, areaH, 1120, 740),
+    projects: centered(areaW, areaH, 1240, 780),
     skills: centered(areaW, areaH, 1240, 800),
-        services: centered(areaW, areaH, 1240, 820),
+    services: centered(areaW, areaH, 1240, 820),
     terminal: centered(areaW, areaH, 960, 620),
-    contact: centered(areaW, areaH, 840, 660),
+    contact: centered(areaW, areaH, 1240, 720),
   };
 }
 
