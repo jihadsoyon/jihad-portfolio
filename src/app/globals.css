@@ -12,7 +12,7 @@
   --color-card: var(--card);
   --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 /* ---------- Theme tokens ---------- */
@@ -49,6 +49,14 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* ---------- OS desktop wallpaper ---------- */
+.os-wallpaper {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.16), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.18), transparent 45%),
+    linear-gradient(135deg, #090d16 0%, #0f2027 100%);
 }
 
 /* ---------- Language (EN / বাংলা) ---------- */
