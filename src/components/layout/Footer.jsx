@@ -12,8 +12,6 @@ const quickLinks = [
   { href: "/skills", en: "Skills", bn: "দক্ষতা" },
   { href: "/projects", en: "Projects", bn: "প্রজেক্ট" },
   { href: "/services", en: "Services", bn: "সেবা" },
-  { href: "/pricing", en: "Pricing", bn: "মূল্য" },
-  { href: "/blog", en: "Blog", bn: "ব্লগ" },
   { href: "/contact", en: "Contact", bn: "যোগাযোগ" },
 ];
 

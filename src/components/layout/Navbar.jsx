@@ -15,7 +15,6 @@ const links = [
   { href: "/skills", en: "Skills", bn: "দক্ষতা" },
   { href: "/projects", en: "Projects", bn: "প্রজেক্ট" },
   { href: "/services", en: "Service", bn: "সেবা" },
-  { href: "/blog", en: "Blog", bn: "ব্লগ" },
   { href: "/contact", en: "Contact", bn: "যোগাযোগ" },
 ];
 
