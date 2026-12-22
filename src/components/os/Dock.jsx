@@ -1,0 +1,43 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { APPS } from "@/components/os/apps";
+import { useWindowManager } from "@/components/os/WindowManager";
+
+export default function Dock() {
+  const { windows, openWindow } = useWindowManager();
+  const isRunning = (id) => windows.some((w) => w.id === id);
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-4">
+      <nav
+        aria-label="Dock"
+        className="pointer-events-auto flex items-end gap-2 rounded-2xl border border-white/15 bg-white/10 px-3 py-2 shadow-2xl backdrop-blur-xl"
+      >
+        {APPS.map((app) => {
+          const Icon = app.icon;
+          return (
+            <div key={app.id} className="flex flex-col items-center gap-1">
+              <motion.button
+                type="button"
+                aria-label={app.title}
+                title={app.title}
+                onClick={() => openWindow(app.id, app.title)}
+                whileHover={{ scale: 1.25, y: -6 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-white/90 shadow-lg"
+              >
+                <Icon size={22} />
+              </motion.button>
+              <span
+                aria-hidden
+                className={`h-1 w-1 rounded-full ${isRunning(app.id) ? "bg-white/80" : "bg-transparent"}`}
+              />
+            </div>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}   

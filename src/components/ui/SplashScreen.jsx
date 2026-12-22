@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import T from "@/components/i18n/T";
 import { site } from "@/data/site";
 
@@ -17,7 +17,13 @@ export default function SplashScreen() {
         <span className="splash-orbit" />
         <span className="splash-ring" />
         <div className="splash-photo-inner">
-          <img src="/images/jihad.png" alt="" />
+          <Image
+            src="/images/jihad.png"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 768px) 208px, 176px"
+          />
         </div>
       </div>
 

@@ -1,19 +1,5 @@
-import Hero from "@/components/home/Hero";
-import AboutPreview from "@/components/home/AboutPreview";
-import Experience from "@/components/home/Experience";
-import SkillsPreview from "@/components/home/SkillsPreview";
-import FeaturedProjects from "@/components/home/FeaturedProjects";
-import ContactSection from "@/components/contact/ContactSection";
+import Desktop from "@/components/os/Desktop";
 
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <AboutPreview />
-      <Experience />
-      <SkillsPreview />
-      <FeaturedProjects />
-      <ContactSection />
-    </>
-  );
+  return <Desktop />;
 }
