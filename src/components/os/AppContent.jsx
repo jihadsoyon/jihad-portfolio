@@ -1,9 +1,13 @@
 "use client";
 
 import AboutContent from "@/components/os/AboutContent";
+import ProjectsContent from "@/components/os/ProjectsContent";
 
-export default function AppContent({ id }) {
+export default function AppContent({ id, projects, caseStudies }) {
   if (id === "about") return <AboutContent />;
+  if (id === "projects") {
+    return <ProjectsContent projects={projects} caseStudies={caseStudies} />;
+  }
 
   return (
     <div className="flex h-full items-center justify-center p-8 text-center">

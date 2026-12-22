@@ -10,54 +10,37 @@ import Wallpaper from "@/components/os/Wallpaper";
 import { APPS } from "@/components/os/apps";
 import { useWindowManager } from "@/components/os/WindowManager";
 
-const BOUNDS_TOP = 32; // TopBar-er height (h-8)
+const BOUNDS_TOP = 32; // TopBar height
 const BOUNDS_BOTTOM = 96; // Dock-er upor space
 const ICON_SPACE = 200; // Right side desktop icons-er jonno jaga
-const SIDE_W = 400; // Projects window-er width
 
-// Screen size onujayi window-er position ar size
-function buildLayout(vw, vh) {
-  const areaH = Math.max(420, vh - BOUNDS_TOP - BOUNDS_BOTTOM);
-
-  // Projects: left column, full height
-  const projects = { x: 16, y: 16, width: SIDE_W, height: areaH - 32 };
-
-  // About: right of Projects, bado size
-  let aboutX = projects.x + SIDE_W + 16;
-  let aboutW = Math.min(1080, vw - aboutX - ICON_SPACE);
-  if (aboutW < 640) {
-    // Chhoto screen-e About ekai bhalo dekhabe
-    aboutX = 16;
-    aboutW = Math.max(560, vw - 16 - ICON_SPACE);
-  }
-  const about = {
-    x: aboutX,
-    y: Math.max(16, (areaH - Math.min(680, areaH - 32)) / 2),
-    width: aboutW,
-    height: Math.min(680, areaH - 32),
-  };
-
-  // Baki app: center-e
-  const centerW = Math.min(720, vw - 240);
-  const centerH = Math.min(560, areaH - 64);
-  const center = {
-    x: Math.max(16, (vw - centerW) / 2 - 80),
-    y: Math.max(16, (areaH - centerH) / 2),
-    width: centerW,
-    height: centerH,
-  };
-
+// Ekta window center-e bosbe, screen-er size onujayi shrink korbe
+function centered(areaW, areaH, w, h) {
+  const width = Math.min(w, areaW - 32);
+  const height = Math.min(h, areaH - 32);
   return {
-    projects,
-    about,
-    skills: center,
-    services: center,
-    terminal: center,
-    contact: center,
+    x: Math.max(16, (areaW - width) / 2),
+    y: Math.max(16, (areaH - height) / 2),
+    width,
+    height,
   };
 }
 
-export default function Desktop() {
+function buildLayout(vw, vh) {
+  const areaW = Math.max(480, vw - ICON_SPACE);
+  const areaH = Math.max(420, vh - BOUNDS_TOP - BOUNDS_BOTTOM);
+
+  return {
+    about: centered(areaW, areaH, 1040, 660),
+    projects: centered(areaW, areaH, 760, 620),
+    skills: centered(areaW, areaH, 720, 560),
+    services: centered(areaW, areaH, 720, 560),
+    terminal: centered(areaW, areaH, 720, 480),
+    contact: centered(areaW, areaH, 600, 520),
+  };
+}
+
+export default function Desktop({ projects = [], caseStudies = {} }) {
   const { windows, boundsRef, openWindow } = useWindowManager();
   const [layout, setLayout] = useState(null);
 
@@ -68,9 +51,8 @@ export default function Desktop() {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  // Page load-e Projects (left) ar About_Me.md (right) khola thakbe
+  // Page load-e shudhu About khola thakbe
   useEffect(() => {
-    openWindow("projects", "Projects");
     openWindow("about", "About_Me.md");
   }, [openWindow]);
 
@@ -79,7 +61,7 @@ export default function Desktop() {
       <Wallpaper />
       <TopBar />
 
-      <div ref={boundsRef} className="fixed inset-x-0 top-8 bottom-24 z-10">
+      <div ref={boundsRef} className="fixed inset-x-0 top-8 bottom-24 z-10 overflow-hidden">
         <DesktopIcons />
 
         {layout &&
@@ -96,7 +78,7 @@ export default function Desktop() {
                 width={b.width}
                 height={b.height}
               >
-                <AppContent id={app.id} />
+                <AppContent id={app.id} projects={projects} caseStudies={caseStudies} />
               </OSWindow>
             );
           })}
