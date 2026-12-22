@@ -42,7 +42,7 @@ function Carousel({ projects, index, onIndex }) {
   const n = projects.length;
 
   return (
-    <div className="relative h-[240px] overflow-hidden [perspective:1000px]">
+        <div className="relative h-[340px] overflow-hidden [perspective:1000px]">
       {projects.map((p, i) => {
         const offset = (i - index + n) % n;
         const pose =

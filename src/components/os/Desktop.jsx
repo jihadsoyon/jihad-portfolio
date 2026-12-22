@@ -12,12 +12,13 @@ import { useWindowManager } from "@/components/os/WindowManager";
 
 const BOUNDS_TOP = 32; // TopBar height
 const BOUNDS_BOTTOM = 96; // Dock-er upor space
-const ICON_SPACE = 200; // Right side desktop icons-er jonno jaga
+const ICON_SPACE = 150; // Right side desktop icons-er jonno jaga
+const MARGIN = 40; // Window-er chaper dike faka jaga
 
-// Ekta window center-e bosbe, screen-er size onujayi shrink korbe
-function centered(areaW, areaH, w, h) {
-  const width = Math.min(w, areaW - 32);
-  const height = Math.min(h, areaH - 32);
+// Window ta area-r moddhe boro hoye bosbe, maximum size-er seemai thakbe
+function centered(areaW, areaH, maxW, maxH) {
+  const width = Math.min(maxW, areaW - MARGIN * 2);
+  const height = Math.min(maxH, areaH - MARGIN * 2);
   return {
     x: Math.max(16, (areaW - width) / 2),
     y: Math.max(16, (areaH - height) / 2),
@@ -27,16 +28,16 @@ function centered(areaW, areaH, w, h) {
 }
 
 function buildLayout(vw, vh) {
-  const areaW = Math.max(480, vw - ICON_SPACE);
-  const areaH = Math.max(420, vh - BOUNDS_TOP - BOUNDS_BOTTOM);
+  const areaW = Math.max(600, vw - ICON_SPACE);
+  const areaH = Math.max(480, vh - BOUNDS_TOP - BOUNDS_BOTTOM);
 
   return {
-    about: centered(areaW, areaH, 1040, 660),
-    projects: centered(areaW, areaH, 760, 620),
-    skills: centered(areaW, areaH, 720, 560),
-    services: centered(areaW, areaH, 720, 560),
-    terminal: centered(areaW, areaH, 720, 480),
-    contact: centered(areaW, areaH, 600, 520),
+    about: centered(areaW, areaH, 1240, 780),
+    projects: centered(areaW, areaH, 1120, 740),
+    skills: centered(areaW, areaH, 1000, 700),
+    services: centered(areaW, areaH, 1000, 700),
+    terminal: centered(areaW, areaH, 960, 620),
+    contact: centered(areaW, areaH, 840, 660),
   };
 }
 
