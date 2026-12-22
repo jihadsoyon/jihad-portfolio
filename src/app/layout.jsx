@@ -4,7 +4,6 @@ import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { WindowManagerProvider } from "@/components/os/WindowManager";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ChatWidget from "@/components/chat/ChatWidget";
 import RouteProgress from "@/components/ui/RouteProgress";
 import SplashScreen from "@/components/ui/SplashScreen";
 import SplashStyles from "@/components/ui/SplashStyles";
@@ -91,7 +90,6 @@ export default function RootLayout({ children }) {
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
-            <ChatWidget />
             <RouteProgress />
           </WindowManagerProvider>
         </ThemeProvider>
