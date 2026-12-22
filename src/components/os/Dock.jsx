@@ -17,13 +17,15 @@ export default function Dock() {
         {APPS.map((app) => {
           const Icon = app.icon;
           return (
-            <div key={app.id} className="flex flex-col items-center gap-1">
+            <div key={app.id} className="group relative flex flex-col items-center gap-1">
+              <span className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-md bg-black/80 px-2 py-1 text-[11px] font-medium text-white opacity-0 transition duration-200 group-hover:opacity-100">
+                {app.title}
+              </span>
               <motion.button
                 type="button"
-                aria-label={app.title}
-                title={app.title}
+                aria-label={`Open ${app.title}`}
                 onClick={() => openWindow(app.id, app.title)}
-                whileHover={{ scale: 1.25, y: -6 }}
+                whileHover={{ scale: 1.2, y: -6 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 400, damping: 22 }}
                 className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-white/90 shadow-lg"
@@ -40,4 +42,4 @@ export default function Dock() {
       </nav>
     </div>
   );
-}   
+}
