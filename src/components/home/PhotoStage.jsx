@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import T from "@/components/i18n/T";
 import { site } from "@/data/site";
 
 export default function PhotoStage() {
@@ -37,16 +37,19 @@ export default function PhotoStage() {
         style={{ rotateX: tiltX, rotateY: tiltY }}
         className="relative"
       >
-        {/* পেছনের offset outline (আগে লেখা হয়েছে, তাই ছবির নিচে থাকবে) */}
+        {/* Offset outline behind the photo */}
         <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border border-primary/30" />
 
-        {/* Gradient border + ছবি */}
+        {/* Gradient border + photo */}
         <div className="relative rounded-[2rem] bg-gradient-to-br from-primary via-fuchsia-500 to-cyan-400 p-[2px] shadow-2xl shadow-primary/25">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.9rem] bg-background">
-            <img
+            <Image
               src="/images/jihad.png"
               alt={site.name}
-              className="h-full w-full object-cover"
+              fill
+              priority
+              sizes="(max-width: 768px) 90vw, 448px"
+              className="object-cover"
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/50 to-transparent" />
           </div>
@@ -61,12 +64,9 @@ export default function PhotoStage() {
           <p className="bg-gradient-to-r from-primary to-fuchsia-500 bg-clip-text text-2xl font-extrabold text-transparent">
             1+
           </p>
-          <T
-            as="p"
-            className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"
-            en="Years experience"
-            bn="বছরের অভিজ্ঞতা"
-          />
+          <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            Years experience
+          </p>
         </motion.div>
       </motion.div>
     </motion.div>
