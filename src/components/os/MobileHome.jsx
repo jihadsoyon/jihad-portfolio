@@ -7,9 +7,8 @@ import { ChevronLeft, Search } from "lucide-react";
 import AppContent from "@/components/os/AppContent";
 import Clock from "@/components/os/Clock";
 import ControlCenter from "@/components/os/ControlCenter";
-import MobileCarousel from "@/components/os/MobileCarousel";
 import MobileDock from "@/components/os/MobileDock";
-import MobileHero from "@/components/os/MobileHero";
+import MobileSlider from "@/components/os/MobileSlider";
 import Spotlight from "@/components/os/Spotlight";
 import Wallpaper from "@/components/os/Wallpaper";
 import { getApp } from "@/components/os/apps";
@@ -42,7 +41,7 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
   return (
     <div className="fixed inset-0 flex flex-col overflow-hidden">
       <Wallpaper />
-
+      <div aria-hidden className="os-grid" />
       {/* pb = dock-এর জায়গা */}
       <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col pb-[calc(8rem+env(safe-area-inset-bottom))] pt-[max(env(safe-area-inset-top),12px)]">
         {/* Header: z-30 যাতে theme panel নিচের card-এর উপরে থাকে */}
@@ -71,13 +70,12 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
         {/* বাকি content মাঝখানে; ছোট screen-এ scroll হবে */}
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           <div className="my-auto flex w-full shrink-0 flex-col gap-4 py-4">
-            <MobileHero onOpen={setActiveId} />
-            <MobileCarousel projects={projects} onOpen={setActiveId} />
+            <MobileSlider projects={projects} onOpen={setActiveId} />
           </div>
         </div>
       </div>
 
-            <MobileDock onOpen={setActiveId} onAsk={() => setAskOpen(true)} />
+      <MobileDock onOpen={setActiveId} onAsk={() => setAskOpen(true)} />
 
       <AnimatePresence>
         {activeId && (

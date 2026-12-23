@@ -1,4 +1,32 @@
 const GITHUB_USER = "jihadsoyon";
+const QUERY = `query($login:String!){ user(login:$login){
+  contributionsCollection{ contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionLevel } } } }
+  pinnedItems(first:3, types:REPOSITORY){ nodes{ ...on Repository{ ...R } } }
+  repositories(first:3, ownerAffiliations:OWNER, privacy:PUBLIC, isFork:false, orderBy:{field:STARGAZERS,direction:DESC}){ nodes{ ...R } }
+}} fragment R on Repository{ name url stargazerCount primaryLanguage{ name } }`;
+
+async function getGraph(headers) {
+  if (!process.env.GITHUB_TOKEN) return {};
+  try {
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ query: QUERY, variables: { login: GITHUB_USER } }),
+      next: { revalidate: 600 },
+    });
+    const user = (await res.json()).data?.user;
+    if (!user) return {};
+    const pinned = user.pinnedItems.nodes;
+    return {
+      calendar: user.contributionsCollection.contributionCalendar,
+      repos: pinned.length ? pinned : user.repositories.nodes,
+    };
+  } catch {
+    return {};
+  }
+}
+
+
 
 export async function GET() {
   const headers = {
@@ -31,8 +59,11 @@ export async function GET() {
       return sum + Math.max(1, n);
     }, 0);
 
+
+
     return Response.json(
       {
+        ...(await getGraph(headers)),
         commits,
         pushes: pushes.length,
         lastActivity: events[0]?.created_at ?? null,

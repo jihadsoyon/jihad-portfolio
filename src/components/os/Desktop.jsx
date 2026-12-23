@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import AppContent from "@/components/os/AppContent";
 import DesktopIcons from "@/components/os/DesktopIcons";
+import DesktopEmptyState from "@/components/os/DesktopEmptyState";
 import DesktopWidgets from "@/components/os/DesktopWidgets";
 import Dock from "@/components/os/Dock";
 import MobileHome from "@/components/os/MobileHome";
@@ -89,6 +90,7 @@ export default function Desktop({ projects = [], caseStudies = {} }) {
       <TopBar onSearch={() => setSpotlightOpen(true)} />
 
       <div ref={boundsRef} className="fixed inset-x-0 top-8 bottom-24 z-10 overflow-hidden">
+        {!windows.some((w) => w.status === "open") && <DesktopEmptyState />}
         <DesktopIcons />
         <DesktopWidgets />
 
@@ -111,14 +113,6 @@ export default function Desktop({ projects = [], caseStudies = {} }) {
             );
           })}
 
-        {windows.length === 0 && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-center backdrop-blur-xl">
-              <p className="text-sm font-medium text-white/85">All windows are closed</p>
-              <p className="mt-1 text-xs text-white/50">Open an app from the dock below.</p>
-            </div>
-          </div>
-        )}
       </div>
 
       <Dock />

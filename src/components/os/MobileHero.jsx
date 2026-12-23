@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FolderOpen, MapPin, Play, X } from "lucide-react";
 import { about } from "@/data/about";
 import { site } from "@/data/site";
+import { createPortal } from "react-dom";
 
 function IntroSheet({ onClose }) {
   return (
@@ -46,7 +47,7 @@ export default function MobileHero({ onOpen }) {
   }, [intro]);
 
   return (
-    <section className="mx-5 flex shrink-0 flex-col items-center rounded-3xl border border-white/10 bg-[#0F172A]/70 px-5 py-4 text-center shadow-2xl backdrop-blur-xl">
+    <section className="flex h-full w-full justify-center flex-col items-center rounded-3xl border border-white/10 bg-[#0F172A]/70 px-5 py-4 text-center shadow-2xl backdrop-blur-xl">
       <div className="relative h-20 w-20 overflow-hidden rounded-full bg-gradient-to-br from-indigo-400 via-fuchsia-500 to-cyan-400 p-[2px]">
         <div className="relative h-full w-full overflow-hidden rounded-full bg-[#0F172A]">
           <Image
@@ -98,7 +99,7 @@ export default function MobileHero({ onOpen }) {
         Dhaka, Bangladesh · UTC+6
       </p>
 
-      {intro && <IntroSheet onClose={() => setIntro(false)} />}
+      {intro && createPortal(<IntroSheet onClose={() => setIntro(false)} />, document.body)}
     </section>
   );
 }
