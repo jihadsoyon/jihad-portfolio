@@ -235,6 +235,7 @@ export default function ContactContent() {
   const [tab, setTab] = useState(TABS[0]);
   const [form, setForm] = useState({ name: "", email: "", intent: "", message: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [error, setError] = useState("");
   const [service, setService] = useState("");
 
   useEffect(() => {
