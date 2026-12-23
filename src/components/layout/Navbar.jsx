@@ -15,7 +15,6 @@ const links = [
   { href: "/skills", en: "Skills", bn: "দক্ষতা" },
   { href: "/projects", en: "Projects", bn: "প্রজেক্ট" },
   { href: "/services", en: "Service", bn: "সেবা" },
-  { href: "/blog", en: "Blog", bn: "ব্লগ" },
   { href: "/contact", en: "Contact", bn: "যোগাযোগ" },
 ];
 
@@ -40,15 +39,16 @@ export default function Navbar() {
 
   const isActive = (href) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+  if (pathname === "/") return null;
+
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4">
       <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border px-3 transition-all duration-500 ${
-          scrolled
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border px-3 transition-all duration-500 ${scrolled
             ? "h-14 border-border bg-background/80 shadow-2xl shadow-primary/10 backdrop-blur-2xl"
             : "h-16 border-border/60 bg-card/50 backdrop-blur-xl"
-        }`}
+          }`}
       >
         <Logo />
 
@@ -60,11 +60,10 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`relative block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                    active
+                  className={`relative block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${active
                       ? "text-white"
                       : "text-muted-foreground hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -132,11 +131,10 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className={`block rounded-xl px-4 py-3 text-sm font-medium transition ${
-                        active
+                      className={`block rounded-xl px-4 py-3 text-sm font-medium transition ${active
                           ? "bg-gradient-to-r from-primary to-fuchsia-500 text-white"
                           : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                      }`}
+                        }`}
                     >
                       <T en={link.en} bn={link.bn} />
                     </Link>

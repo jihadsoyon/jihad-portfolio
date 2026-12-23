@@ -1,21 +1,18 @@
-import Hero from "@/components/home/Hero";
-import AboutPreview from "@/components/home/AboutPreview";
-import Experience from "@/components/home/Experience";
-import SkillsPreview from "@/components/home/SkillsPreview";
-import FeaturedProjects from "@/components/home/FeaturedProjects";
-import ArticlesPreview from "@/components/home/ArticlesPreview";
-import ContactSection from "@/components/contact/ContactSection";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import Desktop from "@/components/os/Desktop";
+import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <AboutPreview />
-      <Experience />
-      <SkillsPreview />
-      <FeaturedProjects />
-      <ArticlesPreview />
-      <ContactSection />
-    </>
-  );
+  const projects = getAllProjects();
+
+  // Prottek project-er MDX case study server-e render hoy, client-e element hisebe jay
+  const caseStudies = {};
+  for (const p of projects) {
+    const full = getProjectBySlug(p.slug);
+    if (full?.content) {
+      caseStudies[p.slug] = <MDXRemote source={full.content} />;
+    }
+  }
+
+  return <Desktop projects={projects} caseStudies={caseStudies} />;
 }

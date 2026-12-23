@@ -1,19 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import T from "@/components/i18n/T";
 import { album } from "@/data/album";
 
-// offset = কার্ডটা সামনে থেকে কত ধাপ পেছনে (0 = সামনে)
+// offset = how many steps behind the front card (0 = front)
 function pose(offset, n) {
   if (offset === 0) return { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1, zIndex: 30 };
-  if (offset === n - 1) return { x: -160, y: 10, scale: 0.9, rotate: -14, opacity: 0, zIndex: 40 }; // বেরিয়ে যাওয়া কার্ড
+  if (offset === n - 1) return { x: -160, y: 10, scale: 0.9, rotate: -14, opacity: 0, zIndex: 40 }; // exiting card
   if (offset === 1) return { x: 0, y: -16, scale: 0.94, rotate: 4, opacity: 1, zIndex: 20 };
   if (offset === 2) return { x: 0, y: -32, scale: 0.88, rotate: -4, opacity: 0.7, zIndex: 10 };
   return { x: 0, y: -40, scale: 0.84, rotate: 0, opacity: 0, zIndex: 0 };
 }
+
+// The card is max-w-sm (384px) on desktop; the full-width on mobile.
+const CARD_SIZES = "(max-width: 640px) 90vw, 384px";
 
 export default function AlbumSlider() {
   const n = album.length;
@@ -40,7 +43,7 @@ export default function AlbumSlider() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* পেছনের আলো */}
+      {/* Back glow */}
       <div className="pointer-events-none absolute inset-x-6 top-16 -z-10 h-3/4 rounded-full bg-gradient-to-br from-primary via-fuchsia-500 to-cyan-400 opacity-25 blur-3xl" />
 
       <div className="relative aspect-[4/5]" style={{ perspective: 1000 }}>
@@ -49,7 +52,7 @@ export default function AlbumSlider() {
           const front = offset === 0;
           return (
             <motion.div
-              key={i}
+              key={p.src}
               animate={pose(offset, n)}
               transition={{ type: "spring", stiffness: 220, damping: 24 }}
               drag={front ? "x" : false}
@@ -61,17 +64,29 @@ export default function AlbumSlider() {
               style={{ pointerEvents: front ? "auto" : "none" }}
             >
               <div className="relative h-full w-full overflow-hidden rounded-[1.9rem] bg-background">
-                {/* ঝাপসা ব্যাকগ্রাউন্ড: ছবির আকার যা-ই হোক, ফাঁকা জায়গা ভরে দেয় */}
-                <img src={p.src} alt="" aria-hidden draggable={false} className="absolute inset-0 h-full w-full scale-125 select-none object-cover opacity-60 blur-2xl" />
-                {/* আসল ছবি: পুরোটা দেখা যাবে, কিছু কাটবে না */}
-                <img src={p.src} alt={p.en} draggable={false} className="relative h-full w-full select-none object-contain" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
-                <T
-                  as="span"
-                  className="absolute bottom-4 left-4 rounded-full bg-background/80 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur"
-                  en={p.en}
-                  bn={p.bn}
+                {/* Blurred background: fills empty space whatever the image shape */}
+                <Image
+                  src={p.src}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes={CARD_SIZES}
+                  draggable={false}
+                  className="scale-125 select-none object-cover opacity-60 blur-2xl"
                 />
+                {/* Real photo: shown whole, nothing cropped */}
+                <Image
+                  src={p.src}
+                  alt={p.en}
+                  fill
+                  sizes={CARD_SIZES}
+                  draggable={false}
+                  className="select-none object-contain"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
+                <span className="absolute bottom-4 left-4 rounded-full bg-background/80 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur">
+                  {p.en}
+                </span>
               </div>
             </motion.div>
           );

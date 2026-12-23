@@ -40,6 +40,7 @@ export async function POST(request) {
     if (error) {
       return Response.json({ error: "Could not send your request. Please try again." }, { status: 500 });
     }
+    console.error("Resend error:", error);
 
     return Response.json({ ok: true });
   } catch {

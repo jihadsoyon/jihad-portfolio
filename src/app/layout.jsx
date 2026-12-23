@@ -1,21 +1,22 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { WindowManagerProvider } from "@/components/os/WindowManager";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ChatWidget from "@/components/chat/ChatWidget";
 import RouteProgress from "@/components/ui/RouteProgress";
 import SplashScreen from "@/components/ui/SplashScreen";
 import SplashStyles from "@/components/ui/SplashStyles";
 import { site } from "@/data/site";
+import RouteSound from "@/components/os/RouteSound";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -76,7 +77,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} lang-en h-full antialiased`}
+      className={`${geistSans.variable} ${jetbrainsMono.variable} lang-en h-full antialiased`}
     >
       <head>
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
@@ -85,12 +86,14 @@ export default function RootLayout({ children }) {
       </head>
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
-          <SplashScreen />
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <ChatWidget />
-          <RouteProgress />
+          <WindowManagerProvider>
+            <SplashScreen />
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <RouteSound />
+            <RouteProgress />
+          </WindowManagerProvider>
         </ThemeProvider>
       </body>
     </html>

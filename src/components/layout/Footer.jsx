@@ -6,14 +6,13 @@ import { Facebook, Github, Linkedin, WhatsApp } from "@/components/ui/BrandIcons
 import CurrentYear from "@/components/ui/CurrentYear";
 import T from "@/components/i18n/T";
 import { site } from "@/data/site";
+import { usePathname } from "next/navigation";
 
 const quickLinks = [
   { href: "/about", en: "About", bn: "পরিচয়" },
   { href: "/skills", en: "Skills", bn: "দক্ষতা" },
   { href: "/projects", en: "Projects", bn: "প্রজেক্ট" },
   { href: "/services", en: "Services", bn: "সেবা" },
-  { href: "/pricing", en: "Pricing", bn: "মূল্য" },
-  { href: "/blog", en: "Blog", bn: "ব্লগ" },
   { href: "/contact", en: "Contact", bn: "যোগাযোগ" },
 ];
 
@@ -30,6 +29,9 @@ const contactItems = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <footer className="relative isolate mt-24 overflow-hidden border-t border-border">
       <div className="pointer-events-none absolute -left-40 -top-40 -z-10 h-96 w-96 rounded-full bg-[radial-gradient(circle,var(--primary)_0%,transparent_70%)] opacity-10" />
