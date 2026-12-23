@@ -107,3 +107,19 @@ html.lang-bn body {
     text-shadow: none !important;
   }
 }
+
+
+/* ---------- OS themes (Control Center) ---------- */
+html[data-os-theme="cyberpunk"] .os-wallpaper {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(236, 72, 153, 0.22), transparent 40%),
+    radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.2), transparent 45%),
+    linear-gradient(135deg, #070511 0%, #14072a 100%);
+}
+
+html[data-os-theme="ember"] .os-wallpaper {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(251, 146, 60, 0.16), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(234, 88, 12, 0.14), transparent 45%),
+    linear-gradient(135deg, #0c0a09 0%, #1c1917 100%);
+}

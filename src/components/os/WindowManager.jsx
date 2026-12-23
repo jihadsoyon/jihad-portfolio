@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useReducer, useRef } from "react";
-
+import { playClick } from "@/components/os/osSettings";
 const WindowContext = createContext(null);
 
 const initialState = {
@@ -80,7 +80,10 @@ export function WindowManagerProvider({ children }) {
   // Desktop area-er ref. OSWindow ei element-er bhitore drag korte parbe.
   const boundsRef = useRef(null);
 
-  const openWindow = useCallback((id, title) => dispatch({ type: "open", id, title }), []);
+  const openWindow = useCallback((id, title, opts) => {
+    if (!opts?.silent) playClick();
+    dispatch({ type: "open", id, title });
+  }, []);
   const closeWindow = useCallback((id) => dispatch({ type: "close", id }), []);
   const minimizeWindow = useCallback((id) => dispatch({ type: "minimize", id }), []);
   const focusWindow = useCallback((id) => dispatch({ type: "focus", id }), []);

@@ -1,5 +1,6 @@
 "use client";
 
+
 import { motion } from "framer-motion";
 import { APPS } from "@/components/os/apps";
 import { useWindowManager } from "@/components/os/WindowManager";

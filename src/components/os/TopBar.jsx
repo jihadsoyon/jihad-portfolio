@@ -1,6 +1,7 @@
 "use client";
 
-import { BatteryFull, Search, Wifi } from "lucide-react";
+import { Search } from "lucide-react";
+import ControlCenter from "@/components/os/ControlCenter";
 import Clock from "@/components/os/Clock";
 import { getApp } from "@/components/os/apps";
 import { useWindowManager } from "@/components/os/WindowManager";
@@ -65,8 +66,7 @@ export default function TopBar() {
         >
           <Search size={14} />
         </button>
-        <Wifi size={14} aria-hidden className="text-white/80" />
-        <BatteryFull size={16} aria-hidden className="text-white/80" />
+        <ControlCenter />
         <Clock />
       </div>
     </header>

@@ -54,7 +54,7 @@ export default function Desktop({ projects = [], caseStudies = {} }) {
 
   // Page load-e shudhu About khola thakbe
   useEffect(() => {
-    openWindow("about", "About_Me.md");
+        openWindow("about", "About_Me.md", { silent: true }); 
   }, [openWindow]);
 
   return (
