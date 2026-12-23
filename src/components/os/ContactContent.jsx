@@ -153,17 +153,78 @@ function SocialGrid() {
   );
 }
 
+function BookingPanel() {
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-[#0B1220] p-6 text-center">
+      <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
+        <Calendar size={24} />
+      </span>
+      <div>
+        <p className="text-base font-bold text-white">Book 15-Min Discovery Call</p>
+        <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-white/55">
+          Talk about your project, role or idea before we start. Pick a slot and we will confirm on WhatsApp.
+        </p>
+      </div>
+      <a
+        href={site.whatsappLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400 px-4 py-2 text-xs font-semibold text-slate-900 transition hover:brightness-110"
+      >
+        Select Slot
+        <ArrowUpRight size={14} />
+      </a>
+    </div>
+  );
+}
+
+// Channels tab: availability info + WhatsApp, বাম পাশ ভরে
+function ChannelsPanel() {
+  const rows = [
+    { label: "Location", value: "Dhaka, Bangladesh · UTC+6" },
+    { label: "Availability", value: "Online & ready for remote work" },
+    { label: "Reply time", value: "Within a day" },
+  ];
+
+  return (
+    <div className="flex flex-1 flex-col justify-center gap-3 rounded-xl border border-white/10 bg-[#0B1220] p-5">
+      {rows.map((r) => (
+        <div
+          key={r.label}
+          className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3"
+        >
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">{r.label}</span>
+          <span className="text-right text-sm text-white/85">{r.value}</span>
+        </div>
+      ))}
+      <a
+        href={site.whatsappLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-1 flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-2.5 text-xs font-bold text-slate-900 transition hover:brightness-110"
+      >
+        <WhatsApp size={14} />
+        Message on WhatsApp
+      </a>
+    </div>
+  );
+}
+
 function LeftPanel({ tab }) {
-  const showGlobe = tab === "Direct Uplink";
-  const showEmail = tab !== "Book Call";
-  const showBooking = tab !== "Channels";
+  const isUplink = tab === "Direct Uplink";
+  const isBook = tab === "Book Call";
+  const isChannels = tab === "Channels";
 
   return (
     <section className="flex min-h-0 min-w-0 flex-col gap-2.5">
       <p className={sectionLabel}>Global Uplink &amp; Local Availability</p>
-      {showGlobe ? <GlobePanel /> : <div className="flex-1" />}
-      {showEmail && <CopyEmail />}
-      {showBooking && <BookingCard />}
+
+      {isUplink && <GlobePanel />}
+      {isBook && <BookingPanel />}
+      {isChannels && <ChannelsPanel />}
+
+      {(isUplink || isChannels) && <CopyEmail />}
+      {isUplink && <BookingCard />}
       <SocialGrid />
     </section>
   );
@@ -224,9 +285,8 @@ export default function ContactContent() {
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition ${
-                tab === t ? "bg-white/15 text-white" : "text-white/55 hover:text-white"
-              }`}
+              className={`rounded-md px-3 py-1 text-xs font-medium transition ${tab === t ? "bg-white/15 text-white" : "text-white/55 hover:text-white"
+                }`}
             >
               {t}
             </button>
@@ -279,11 +339,10 @@ export default function ContactContent() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setForm((f) => ({ ...f, intent: id }))}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs transition ${
-                        active
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs transition ${active
                           ? "border-cyan-400/70 bg-cyan-400/15 text-white shadow-[0_0_14px_rgba(34,211,238,0.25)]"
                           : "border-white/10 bg-black/25 text-white/75 hover:border-white/25"
-                      }`}
+                        }`}
                     >
                       <Icon size={13} className={active ? "text-cyan-300" : "text-white/50"} />
                       {label}
