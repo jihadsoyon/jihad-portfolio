@@ -1,3 +1,5 @@
+
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -17,11 +19,8 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
   const { windows, closeWindow } = useWindowManager();
   const [activeId, setActiveId] = useState(null);
   const [askOpen, setAskOpen] = useState(false);
-
-  // Mount-এর সময়ের windows state baseline, যাতে পুরনো desktop window sheet হয়ে না খোলে
   const baseline = useRef(windows);
 
-  // Desktop-style openWindow() কল হলে (যেমন About-এর "View Projects") সেটা sheet হিসেবে খুলবে
   useEffect(() => {
     if (windows === baseline.current) return;
     const open = windows.find((w) => w.status === "open");
@@ -35,9 +34,10 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
     <div className="fixed inset-0 flex flex-col overflow-hidden">
       <Wallpaper />
 
-            <div className="relative z-10 flex flex-1 flex-col overflow-y-auto pb-44 pt-[env(safe-area-inset-top)]">
-        {/* Top pill */}
-                <header className="mx-5 mt-3 flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/85 backdrop-blur-xl">
+      {/* pb = dock-এর জায়গা */}
+      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col pb-[calc(8rem+env(safe-area-inset-bottom))] pt-[max(env(safe-area-inset-top),12px)]">
+        {/* Header: সবসময় একদম উপরে */}
+        <header className="mx-5 flex shrink-0 items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/85 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-white">jihad.os</span>
             <span className="flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
@@ -58,13 +58,17 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
           </div>
         </header>
 
-        <MobileHero onOpen={setActiveId} />
-        <MobileCarousel projects={projects} onOpen={setActiveId} />
+        {/* বাকি content মাঝখানে; ছোট screen-এ scroll হবে */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <div className="my-auto flex w-full shrink-0 flex-col gap-4 py-4">
+            <MobileHero onOpen={setActiveId} />
+            <MobileCarousel projects={projects} onOpen={setActiveId} />
+          </div>
+        </div>
       </div>
 
       <MobileDock onOpen={setActiveId} onAsk={() => setAskOpen(true)} />
 
-      {/* Full-screen app sheet */}
       <AnimatePresence>
         {activeId && (
           <motion.div
@@ -87,7 +91,6 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
               <p className="truncate text-sm font-medium text-white/85">{getApp(activeId)?.title}</p>
               <span className="w-14" />
             </div>
-
             <div className="min-h-0 flex-1 overflow-y-auto">
               <AppContent id={activeId} projects={projects} caseStudies={caseStudies} />
             </div>
@@ -95,7 +98,6 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
         )}
       </AnimatePresence>
 
-      {/* Mobile-এর জন্য আলাদা Spotlight instance */}
       <Spotlight open={askOpen} onClose={() => setAskOpen(false)} projects={projects} />
     </div>
   );
