@@ -8,6 +8,7 @@ import RouteProgress from "@/components/ui/RouteProgress";
 import SplashScreen from "@/components/ui/SplashScreen";
 import SplashStyles from "@/components/ui/SplashStyles";
 import { site } from "@/data/site";
+import RouteSound from "@/components/os/RouteSound";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -90,6 +91,7 @@ export default function RootLayout({ children }) {
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
+            <RouteSound />
             <RouteProgress />
           </WindowManagerProvider>
         </ThemeProvider>

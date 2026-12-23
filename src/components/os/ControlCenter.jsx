@@ -35,10 +35,10 @@ export default function ControlCenter() {
     const onKey = (e) => {
       if (e.key === "Escape") setOpen(false);
     };
-    document.addEventListener("mousedown", onDown);
+    document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -52,6 +52,7 @@ export default function ControlCenter() {
     const next = !sound;
     setSound(next);
     setSoundState(next);
+    if (next) playClick();
   };
 
   return (
@@ -86,9 +87,8 @@ export default function ControlCenter() {
                     type="button"
                     onClick={() => pickTheme(t.id)}
                     aria-pressed={active}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs transition ${
-                      active ? "bg-white/15 text-white" : "text-white/70 hover:bg-white/10"
-                    }`}
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs transition ${active ? "bg-white/15 text-white" : "text-white/70 hover:bg-white/10"
+                      }`}
                   >
                     {t.label}
                     {active && <Check size={13} className="text-cyan-300" />}

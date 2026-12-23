@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -7,12 +6,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, Search } from "lucide-react";
 import AppContent from "@/components/os/AppContent";
 import Clock from "@/components/os/Clock";
+import ControlCenter from "@/components/os/ControlCenter";
 import MobileCarousel from "@/components/os/MobileCarousel";
 import MobileDock from "@/components/os/MobileDock";
 import MobileHero from "@/components/os/MobileHero";
 import Spotlight from "@/components/os/Spotlight";
 import Wallpaper from "@/components/os/Wallpaper";
 import { getApp } from "@/components/os/apps";
+import { playClick } from "@/components/os/osSettings";
 import { useWindowManager } from "@/components/os/WindowManager";
 
 export default function MobileHome({ projects = [], caseStudies = {} }) {
@@ -30,22 +31,30 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
     }
   }, [windows, closeWindow]);
 
+  // Dock থেকে খুললে click sound (Sound ON থাকলে)
+  const prevId = useRef(activeId);
+  useEffect(() => {
+    if (prevId.current === activeId) return;
+    prevId.current = activeId;
+    playClick();
+  }, [activeId]);
+
   return (
     <div className="fixed inset-0 flex flex-col overflow-hidden">
       <Wallpaper />
 
       {/* pb = dock-এর জায়গা */}
       <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col pb-[calc(8rem+env(safe-area-inset-bottom))] pt-[max(env(safe-area-inset-top),12px)]">
-        {/* Header: সবসময় একদম উপরে */}
-        <header className="mx-5 flex shrink-0 items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/85 backdrop-blur-xl">
+        {/* Header: z-30 যাতে theme panel নিচের card-এর উপরে থাকে */}
+        <header className="relative z-30 mx-3 flex shrink-0 items-center justify-between rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/85 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-white">jihad.os</span>
-            <span className="flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+            <span className="hidden items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 min-[380px]:flex">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               LIVE
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <Clock />
             <button
               type="button"
@@ -55,6 +64,7 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
             >
               <Search size={14} />
             </button>
+            <ControlCenter />
           </div>
         </header>
 
@@ -67,7 +77,7 @@ export default function MobileHome({ projects = [], caseStudies = {} }) {
         </div>
       </div>
 
-      <MobileDock onOpen={setActiveId} onAsk={() => setAskOpen(true)} />
+            <MobileDock onOpen={setActiveId} onAsk={() => setAskOpen(true)} />
 
       <AnimatePresence>
         {activeId && (
