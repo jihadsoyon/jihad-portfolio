@@ -10,6 +10,7 @@ import TopBar from "@/components/os/TopBar";
 import Wallpaper from "@/components/os/Wallpaper";
 import { APPS } from "@/components/os/apps";
 import { useWindowManager } from "@/components/os/WindowManager";
+import DesktopWidgets from "@/components/os/DesktopWidgets";
 
 const BOUNDS_TOP = 32; // TopBar height
 const BOUNDS_BOTTOM = 96; // Dock-er upor space
@@ -78,6 +79,7 @@ export default function Desktop({ projects = [], caseStudies = {} }) {
 
       <div ref={boundsRef} className="fixed inset-x-0 top-8 bottom-24 z-10 overflow-hidden">
         <DesktopIcons />
+        <DesktopWidgets />
 
         {layout &&
           APPS.map((app) => {
