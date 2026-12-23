@@ -15,6 +15,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import { services } from "@/data/services";
+import { getApp } from "@/components/os/apps";
+import { useIsMobile } from "@/components/os/useIsMobile";
+import { useWindowManager } from "@/components/os/WindowManager";
+import { requestService } from "@/components/os/contactRequest";
 
 const icons = {
   layout: Layout,
@@ -136,9 +140,8 @@ function BentoTile({ index, service, wide, onOpen }) {
     <button
       type="button"
       onClick={onOpen}
-      className={`group flex h-full w-full overflow-hidden rounded-xl border border-white/10 bg-[#0F172A]/70 text-left shadow-lg transition hover:border-cyan-400/40 hover:bg-[#0F172A]/90 ${
-        wide ? "flex-col @3xl:col-span-2 @3xl:flex-row" : "flex-col"
-      }`}
+      className={`group flex h-full w-full overflow-hidden rounded-xl border border-white/10 bg-[#0F172A]/70 text-left shadow-lg transition hover:border-cyan-400/40 hover:bg-[#0F172A]/90 ${wide ? "flex-col @3xl:col-span-2 @3xl:flex-row" : "flex-col"
+        }`}
     >
       {wide ? (
         <>
@@ -170,6 +173,12 @@ function SpatialGrid({ onOpen }) {
 }
 
 function DetailPanel({ service }) {
+  const { openWindow } = useWindowManager();
+  const isMobile = useIsMobile();
+  const onRequest = () => {
+    requestService(service.title);
+    openWindow("contact", getApp("contact").title, { silent: isMobile });
+  };
   return (
     <div className="space-y-4">
       <Thumb service={service} className="h-40 w-full" />
@@ -230,13 +239,14 @@ function DetailPanel({ service }) {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <a
-          href={`/contact?service=${service.slug}`}
+        <button
+          type="button"
+          onClick={onRequest}
           className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400 px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:brightness-110"
         >
           Request This Service
           <ArrowRight size={14} />
-        </a>
+        </button>
         <a
           href={`/services/${service.slug}`}
           className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3.5 py-2 text-xs font-semibold text-white/85 transition hover:bg-white/10"
@@ -266,9 +276,8 @@ function InteractiveBuilder({ activeSlug, onSelect }) {
               type="button"
               onClick={() => onSelect(s.slug)}
               aria-pressed={isActive}
-              className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition ${
-                isActive ? "border-cyan-400/60 bg-cyan-400/10" : "border-white/10 bg-white/5 hover:border-white/25"
-              }`}
+              className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition ${isActive ? "border-cyan-400/60 bg-cyan-400/10" : "border-white/10 bg-white/5 hover:border-white/25"
+                }`}
             >
               <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${isActive ? "text-cyan-300" : "text-white/55"}`}>
                 <ServiceIcon name={s.icon} size={15} />
@@ -335,9 +344,8 @@ export default function ServicesContent() {
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition ${
-                tab === t ? "bg-white/15 text-white" : "text-white/55 hover:text-white"
-              }`}
+              className={`rounded-md px-3 py-1 text-xs font-medium transition ${tab === t ? "bg-white/15 text-white" : "text-white/55 hover:text-white"
+                }`}
             >
               {t}
             </button>

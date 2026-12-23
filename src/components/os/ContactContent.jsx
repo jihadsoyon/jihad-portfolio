@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { SERVICE_EVENT, takeServiceRequest } from "@/components/os/contactRequest";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -234,7 +235,20 @@ export default function ContactContent() {
   const [tab, setTab] = useState(TABS[0]);
   const [form, setForm] = useState({ name: "", email: "", intent: "", message: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
-  const [error, setError] = useState("");
+  const [service, setService] = useState("");
+
+  useEffect(() => {
+    const apply = () => {
+      const title = takeServiceRequest();
+      if (!title) return;
+      setService(title);
+      setTab(TABS[0]);
+      setForm((f) => ({ ...f, intent: "new-project" }));
+    };
+    apply();
+    window.addEventListener(SERVICE_EVENT, apply);
+    return () => window.removeEventListener(SERVICE_EVENT, apply);
+  }, []);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -260,12 +274,14 @@ export default function ContactContent() {
           inquiry: form.intent,
           inquiryLabel: label,
           message: form.message,
+          packageName: service || undefined,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
 
       setStatus("success");
+      setService("");
       setForm({ name: "", email: "", intent: "", message: "" });
       setTimeout(() => setStatus("idle"), 5000);
     } catch (err) {
@@ -275,7 +291,7 @@ export default function ContactContent() {
   };
 
   return (
-        <div className="@container flex flex-col gap-3 p-4 text-white/85 md:h-full md:min-h-0 md:overflow-hidden md:p-5">
+    <div className="@container flex flex-col gap-3 p-4 text-white/85 md:h-full md:min-h-0 md:overflow-hidden md:p-5">
       {/* Header */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs text-white/50">~/jihad.os/contact</p>
@@ -328,6 +344,15 @@ export default function ContactContent() {
               />
             </label>
 
+            {service && (
+              <p className="flex shrink-0 items-center justify-between gap-2 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-xs text-cyan-200">
+                Service: {service}
+                <button type="button" onClick={() => setService("")} className="text-white/60 hover:text-white">
+                  Remove
+                </button>
+              </p>
+            )}
+
             <div className="shrink-0 space-y-1">
               <span className={sectionLabel}>Intent / Dispatch Type</span>
               <div className="flex flex-wrap gap-1.5">
@@ -340,8 +365,8 @@ export default function ContactContent() {
                       aria-pressed={active}
                       onClick={() => setForm((f) => ({ ...f, intent: id }))}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs transition ${active
-                          ? "border-cyan-400/70 bg-cyan-400/15 text-white shadow-[0_0_14px_rgba(34,211,238,0.25)]"
-                          : "border-white/10 bg-black/25 text-white/75 hover:border-white/25"
+                        ? "border-cyan-400/70 bg-cyan-400/15 text-white shadow-[0_0_14px_rgba(34,211,238,0.25)]"
+                        : "border-white/10 bg-black/25 text-white/75 hover:border-white/25"
                         }`}
                     >
                       <Icon size={13} className={active ? "text-cyan-300" : "text-white/50"} />
