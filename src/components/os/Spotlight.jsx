@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Search, Sparkles } from "lucide-react";
 import { APPS } from "@/components/os/apps";
 import { askLocal } from "@/components/os/askLocal";
 import { useWindowManager } from "@/components/os/WindowManager";
@@ -10,18 +10,72 @@ import { services } from "@/data/services";
 import { site } from "@/data/site";
 
 const MAX_RESULTS = 8;
+const TARGET_TITLES = {
+  skills: "Skills",
+  projects: "Projects",
+  services: "Services",
+  contact: "Contact",
+  about: "About_Me.md",
+};
+
+const cleanText = (t) => t.replace(/\[\[open:\w+\]\]/g, "").trim();
+const parseTarget = (t) => {
+  const m = t.match(/\[\[open:(\w+)\]\]/);
+  return m && TARGET_TITLES[m[1]] ? m[1] : null;
+};
 
 export default function Spotlight({ open, onClose, projects = [] }) {
   const { openWindow } = useWindowManager();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
+  // ai: null | { status: "loading" | "done" | "fallback" | "error", text, target }
+  const [ai, setAi] = useState(null);
   const inputRef = useRef(null);
+  const busy = useRef(false);
 
-  // Prashner উত্তর (local engine)। Query প্রশ্নের মতো না হলে null।
-  const answer = useMemo(
-    () => askLocal(query, { projects, openWindow }),
-    [query, projects, openWindow]
-  );
+  const openTarget = (id) => openWindow(id, TARGET_TITLES[id]);
+
+  const askAI = async (question) => {
+    if (busy.current) return;
+    busy.current = true;
+    setAi({ status: "loading", text: "", target: null });
+
+    try {
+      const res = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(d.error || "AI unavailable");
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let full = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        full += decoder.decode(value, { stream: true });
+        const shown = cleanText(full);
+        setAi((a) => (a ? { ...a, text: shown } : a));
+      }
+      full += decoder.decode();
+
+      setAi({ status: "done", text: cleanText(full), target: parseTarget(full) });
+    } catch (err) {
+      // AI fail হলে local engine থেকে উত্তর
+      const local = askLocal(question, { projects, openWindow });
+      if (local) {
+        setAi({ status: "fallback", text: local.text, target: null, run: local.run, label: local.label });
+      } else {
+        setAi({ status: "error", text: err.message || "Could not answer. Try the Contact window.", target: null });
+      }
+    } finally {
+      busy.current = false;
+    }
+  };
 
   const allItems = useMemo(() => {
     const apps = APPS.map((a) => ({
@@ -72,29 +126,63 @@ export default function Spotlight({ open, onClose, projects = [] }) {
       : allItems
     ).slice(0, MAX_RESULTS);
 
-    if (!answer) return filtered;
-    return [
-      { key: "answer", group: "Answer", title: answer.text, sub: answer.label, run: answer.run, wrap: true },
-      ...filtered,
-    ];
-  }, [query, allItems, answer]);
+    const top = [];
+    if (ai) {
+      const hasTarget = !!ai.target;
+      top.push({
+        key: "ai-answer",
+        group: "Answer",
+        title: ai.status === "loading" && !ai.text ? "Thinking..." : ai.text,
+        sub:
+          ai.status === "loading"
+            ? "Streaming answer"
+            : hasTarget
+            ? `Press Enter to open ${TARGET_TITLES[ai.target]}`
+            : ai.label
+            ? ai.label
+            : "Answer from site data",
+        wrap: true,
+        keepOpen: !hasTarget && !ai.run,
+        run: () => {
+          if (ai.target) openTarget(ai.target);
+          else if (ai.run) ai.run();
+        },
+        disabled: ai.status === "loading",
+      });
+    } else if (query.trim().length >= 3) {
+      top.push({
+        key: "ask",
+        group: "Ask",
+        title: `Ask: "${query.trim()}"`,
+        sub: "Press Enter to get an answer from Jihad's data",
+        keepOpen: true,
+        icon: true,
+        run: () => askAI(query.trim()),
+      });
+    }
+
+    return [...top, ...filtered];
+  }, [query, allItems, ai]);
 
   useEffect(() => {
     if (open) {
       setQuery("");
+      setAi(null);
       setIndex(0);
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [open]);
 
+  // Query বদলালে আগের AI answer মুছবে
   useEffect(() => {
+    setAi(null);
     setIndex(0);
   }, [query]);
 
   const runItem = (item) => {
-    if (!item) return;
+    if (!item || item.disabled) return;
     item.run();
-    onClose();
+    if (!item.keepOpen) onClose();
   };
 
   const onKeyDown = (e) => {
@@ -162,7 +250,8 @@ export default function Spotlight({ open, onClose, projects = [] }) {
               ) : (
                 Object.entries(groups).map(([group, list]) => (
                   <div key={group} className="mb-1 last:mb-0">
-                    <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+                    <p className="flex items-center gap-1.5 px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+                      {group === "Answer" || group === "Ask" ? <Sparkles size={10} className="text-cyan-300" /> : null}
                       {group}
                     </p>
                     {list.map((item) => {
@@ -174,9 +263,10 @@ export default function Spotlight({ open, onClose, projects = [] }) {
                           type="button"
                           onMouseEnter={() => setIndex(i)}
                           onClick={() => runItem(item)}
+                          disabled={item.disabled}
                           className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition ${
                             active ? "bg-cyan-400/15 text-white" : "text-white/80 hover:bg-white/5"
-                          }`}
+                          } ${item.disabled ? "cursor-wait" : ""}`}
                         >
                           <span className="min-w-0 flex-1">
                             <span
@@ -186,7 +276,7 @@ export default function Spotlight({ open, onClose, projects = [] }) {
                             </span>
                             <span className="block truncate text-[11px] text-white/50">{item.sub}</span>
                           </span>
-                          {active && <ArrowRight size={14} className="shrink-0 text-cyan-300" />}
+                          {active && !item.disabled && <ArrowRight size={14} className="shrink-0 text-cyan-300" />}
                         </button>
                       );
                     })}
@@ -197,7 +287,7 @@ export default function Spotlight({ open, onClose, projects = [] }) {
 
             <div className="flex items-center justify-between border-t border-white/10 px-4 py-2 font-mono text-[10px] text-white/40">
               <span>↑↓ navigate · ↵ open</span>
-              <span>Cmd+K to toggle</span>
+              <span>Ask uses AI · Cmd+K to toggle</span>
             </div>
           </motion.div>
         </motion.div>
