@@ -10,7 +10,7 @@ import { useWindowManager } from "@/components/os/WindowManager";
 const menuLabels = ["File", "View"];
 const menuApps = ["projects", "contact"];
 
-export default function TopBar() {
+export default function TopBar({ onSearch }) {
   const { windows, focusedId, openWindow } = useWindowManager();
   const focused = windows.find((w) => w.id === focusedId);
 
@@ -62,6 +62,7 @@ export default function TopBar() {
         <button
           type="button"
           aria-label="Search"
+          onClick={onSearch}
           className="flex h-6 w-6 items-center justify-center rounded-md text-white/80 transition hover:bg-white/10"
         >
           <Search size={14} />

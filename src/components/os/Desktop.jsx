@@ -5,6 +5,7 @@ import AppContent from "@/components/os/AppContent";
 import DesktopIcons from "@/components/os/DesktopIcons";
 import Dock from "@/components/os/Dock";
 import OSWindow from "@/components/os/OSWindow";
+import Spotlight from "@/components/os/Spotlight";
 import TopBar from "@/components/os/TopBar";
 import Wallpaper from "@/components/os/Wallpaper";
 import { APPS } from "@/components/os/apps";
@@ -33,9 +34,9 @@ function buildLayout(vw, vh) {
 
   return {
     about: centered(areaW, areaH, 1240, 780),
-    projects: centered(areaW, areaH, 1240, 780),
+    projects: centered(areaW, areaH, 1120, 740),
     skills: centered(areaW, areaH, 1240, 800),
-    services: centered(areaW, areaH, 1240, 820),
+    services: centered(areaW, areaH, 1400, 820),
     terminal: centered(areaW, areaH, 1100, 680),
     contact: centered(areaW, areaH, 1240, 720),
   };
@@ -44,6 +45,7 @@ function buildLayout(vw, vh) {
 export default function Desktop({ projects = [], caseStudies = {} }) {
   const { windows, boundsRef, openWindow } = useWindowManager();
   const [layout, setLayout] = useState(null);
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
 
   useEffect(() => {
     const update = () => setLayout(buildLayout(window.innerWidth, window.innerHeight));
@@ -52,15 +54,27 @@ export default function Desktop({ projects = [], caseStudies = {} }) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  // Page load-e shudhu About khola thakbe
+  // Page load-e shudhu About khola thakbe (sound chhara)
   useEffect(() => {
-        openWindow("about", "About_Me.md", { silent: true }); 
+    openWindow("about", "About_Me.md", { silent: true });
   }, [openWindow]);
+
+  // Cmd+K (Mac) / Ctrl+K (Windows) diye Spotlight toggle
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSpotlightOpen((o) => !o);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
     <>
       <Wallpaper />
-      <TopBar />
+      <TopBar onSearch={() => setSpotlightOpen(true)} />
 
       <div ref={boundsRef} className="fixed inset-x-0 top-8 bottom-24 z-10 overflow-hidden">
         <DesktopIcons />
@@ -95,6 +109,12 @@ export default function Desktop({ projects = [], caseStudies = {} }) {
       </div>
 
       <Dock />
+
+      <Spotlight
+        open={spotlightOpen}
+        onClose={() => setSpotlightOpen(false)}
+        projects={projects}
+      />
     </>
   );
 }
