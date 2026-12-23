@@ -275,7 +275,7 @@ export default function ContactContent() {
   };
 
   return (
-    <div className="@container flex h-full min-h-0 flex-col gap-3 overflow-hidden p-4 text-white/85 md:p-5">
+        <div className="@container flex flex-col gap-3 p-4 text-white/85 md:h-full md:min-h-0 md:overflow-hidden md:p-5">
       {/* Header */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs text-white/50">~/jihad.os/contact</p>

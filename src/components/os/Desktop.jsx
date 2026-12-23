@@ -3,21 +3,22 @@
 import { useEffect, useState } from "react";
 import AppContent from "@/components/os/AppContent";
 import DesktopIcons from "@/components/os/DesktopIcons";
+import DesktopWidgets from "@/components/os/DesktopWidgets";
 import Dock from "@/components/os/Dock";
+import MobileHome from "@/components/os/MobileHome";
 import OSWindow from "@/components/os/OSWindow";
 import Spotlight from "@/components/os/Spotlight";
 import TopBar from "@/components/os/TopBar";
 import Wallpaper from "@/components/os/Wallpaper";
 import { APPS } from "@/components/os/apps";
+import { useIsMobile } from "@/components/os/useIsMobile";
 import { useWindowManager } from "@/components/os/WindowManager";
-import DesktopWidgets from "@/components/os/DesktopWidgets";
 
-const BOUNDS_TOP = 32; // TopBar height
-const BOUNDS_BOTTOM = 96; // Dock-er upor space
-const ICON_SPACE = 150; // Right side desktop icons-er jonno jaga
-const MARGIN = 40; // Window-er chaper dike faka jaga
+const BOUNDS_TOP = 32;
+const BOUNDS_BOTTOM = 96;
+const ICON_SPACE = 150;
+const MARGIN = 40;
 
-// Window ta area-r moddhe boro hoye bosbe, maximum size-er seemai thakbe
 function centered(areaW, areaH, maxW, maxH) {
   const width = Math.min(maxW, areaW - MARGIN * 2);
   const height = Math.min(maxH, areaH - MARGIN * 2);
@@ -44,6 +45,7 @@ function buildLayout(vw, vh) {
 }
 
 export default function Desktop({ projects = [], caseStudies = {} }) {
+  const isMobile = useIsMobile();
   const { windows, boundsRef, openWindow } = useWindowManager();
   const [layout, setLayout] = useState(null);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
@@ -55,12 +57,14 @@ export default function Desktop({ projects = [], caseStudies = {} }) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  // Page load-e shudhu About khola thakbe (sound chhara)
+  // Desktop-এ page load-এ About খোলা থাকবে (sound ছাড়া)। Mobile-এ এটা চলবে না।
   useEffect(() => {
-    openWindow("about", "About_Me.md", { silent: true });
-  }, [openWindow]);
+    if (isMobile === false) {
+      openWindow("about", "About_Me.md", { silent: true });
+    }
+  }, [openWindow, isMobile]);
 
-  // Cmd+K (Mac) / Ctrl+K (Windows) diye Spotlight toggle
+  // Cmd+K / Ctrl+K
   useEffect(() => {
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -71,6 +75,13 @@ export default function Desktop({ projects = [], caseStudies = {} }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  // isMobile মাপা না হওয়া পর্যন্ত কিছু render হবে না
+  if (isMobile === null) return null;
+
+  if (isMobile) {
+    return <MobileHome projects={projects} caseStudies={caseStudies} />;
+  }
 
   return (
     <>
