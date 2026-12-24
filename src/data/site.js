@@ -1,8 +1,8 @@
 export const site = {
   name: "Jihad Soyon",
   name_bn: "জিহাদ সয়ন",
-  designation: "MERN Stack Developer",
-  designation_bn: "MERN স্ট্যাক ডেভেলপার",
+  designation: "Full Stack Developer",
+  designation_bn: "Full স্ট্যাক ডেভেলপার",
   tagline:
     "Building fast, accessible and deployable web applications with Next.js and the MERN stack.",
   tagline_bn:

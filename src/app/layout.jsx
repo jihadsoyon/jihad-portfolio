@@ -20,18 +20,22 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+// Google search ও social preview-এর description। Hero-র tagline-এর সাথে এটা মেলানো দরকার নেই।
+const SEO_DESCRIPTION =
+  "Jihad Soyon is a Full-Stack MERN & Next.js Developer from Bangladesh specializing in TypeScript, Node.js, PostgreSQL, and scalable AI-powered SaaS web applications.";
+
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} | ${site.designation}`,
     template: `%s | ${site.name}`,
   },
-  description: site.tagline,
+  description: SEO_DESCRIPTION ,
   keywords: ["MERN Stack", "Next.js", "React", "Node.js", "Portfolio", "Jihad Soyon"],
   authors: [{ name: site.name }],
   openGraph: {
     title: `${site.name} | ${site.designation}`,
-    description: site.tagline,
+    description: SEO_DESCRIPTION ,
     url: site.url,
     siteName: site.name,
     locale: "en_US",
@@ -41,7 +45,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${site.name} | ${site.designation}`,
-    description: site.tagline,
+    description: SEO_DESCRIPTION ,
     images: ["/images/og-image.jpg"],
   },
 };
