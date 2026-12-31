@@ -15,9 +15,9 @@ import { getApp } from "@/components/os/apps";
 import { playClick } from "@/components/os/osSettings";
 import { useWindowManager } from "@/components/os/WindowManager";
 
-export default function MobileHome({ projects = [], caseStudies = {} }) {
+export default function MobileHome({ projects = [], caseStudies = {}, initialOpen = null }) {
   const { windows, closeWindow } = useWindowManager();
-  const [activeId, setActiveId] = useState(null);
+  const [activeId, setActiveId] = useState(initialOpen);
   const [askOpen, setAskOpen] = useState(false);
   const baseline = useRef(windows);
 

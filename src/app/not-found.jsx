@@ -1,31 +1,57 @@
 import Link from "next/link";
-import BackToHome from "@/components/layout/BackToHome";
 
 export const metadata = {
-  title: "Page পাওয়া যায়নি",
+  title: "404 | jihad.os",
 };
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-6 pb-24 pt-32 text-center">
-      <p className="bg-gradient-to-r from-primary to-fuchsia-500 bg-clip-text text-8xl font-extrabold text-transparent md:text-9xl">
-        404
-      </p>
-      <h1 className="mt-4 text-3xl font-bold text-foreground md:text-4xl">
-        এই page-টি খুঁজে পাওয়া যায়নি
-      </h1>
-      <p className="mt-4 max-w-md text-muted-foreground">
-        URL-টি ভুল হতে পারে, অথবা page-টি সরিয়ে ফেলা হয়েছে।
-      </p>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <BackToHome />
-        <Link
-          href="/projects"
-          className="rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
-        >
-          Projects দেখুন
-        </Link>
+    <main className="os-wallpaper relative flex min-h-screen items-center justify-center overflow-hidden px-4 text-white">
+      <div aria-hidden className="os-grid" />
+
+      <div className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0B1220]/90 shadow-2xl backdrop-blur-xl">
+        {/* Title bar */}
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+          <div className="flex gap-1.5">
+            <span className="h-3 w-3 rounded-full bg-red-400/80" />
+            <span className="h-3 w-3 rounded-full bg-amber-300/80" />
+            <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
+          </div>
+          <p className="font-mono text-xs text-white/60">Error_404.md</p>
+          <span className="w-12" />
+        </div>
+
+        {/* Body */}
+        <div className="p-6 md:p-8">
+          <p className="font-mono text-xs text-white/45">~/jihad.os/404.md</p>
+
+          <p className="mt-6 bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-7xl font-extrabold text-transparent md:text-8xl">
+            404
+          </p>
+
+          <h1 className="mt-3 text-xl font-bold md:text-2xl">
+            Page not found
+          </h1>
+          <p className="mt-2 text-sm text-white/60">
+            The URL may be wrong, or this window no longer exists.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/"
+              className="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:brightness-110"
+            >
+              Back to desktop
+            </Link>
+            <Link
+              href="/?open=projects"
+              className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white/85 transition hover:bg-white/10"
+            >
+              Open Projects
+            </Link>
+          </div>
+        </div>
       </div>
-    </section>
+    </main>
   );
 }

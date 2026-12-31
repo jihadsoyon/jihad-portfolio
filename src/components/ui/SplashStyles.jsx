@@ -11,7 +11,6 @@ const css = `
   animation: splash-gone 0s linear 3.7s forwards;
 }
 html.splash-skip .splash-overlay { display: none !important; }
-html.lang-en .lang-bn, html.lang-bn .lang-en { display: none !important; }
 
 /* Reduced motion পছন্দ করা user-দের জন্য splash দেখাবে না */
 @media (prefers-reduced-motion: reduce) {
