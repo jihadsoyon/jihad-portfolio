@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import MobileHero from "@/components/os/MobileHero";
 import { playClick } from "@/components/os/osSettings";
+import { requestProject } from "@/components/os/projectRequest";
 import { site } from "@/data/site";
 
 const CARD = "flex h-full w-full flex-col overflow-hidden rounded-3xl border border-cyan-300/30 bg-[#0F172A]/90 shadow-2xl";
@@ -20,7 +21,9 @@ const LEVEL = {
 export default function MobileSlider({ projects = [], onOpen }) {
   const [idx, setIdx] = useState(0);
   const [gh, setGh] = useState(null);
-  const project = projects.find((p) => p.featured) ?? projects[0];
+
+  // projects আগে থেকেই order অনুযায়ী সাজানো (lib/projects.js)। চারটা featured project নেবো।
+  const matrix = projects.filter((p) => p.featured).slice(0, 4);
 
   useEffect(() => {
     fetch("/api/github")
@@ -31,7 +34,17 @@ export default function MobileSlider({ projects = [], onOpen }) {
 
   const cards = [
     <MobileHero key="me" onOpen={onOpen} />,
-    project && <ProjectCard key="project" project={project} onOpen={() => onOpen("projects")} />,
+    matrix.length > 0 && (
+      <ProjectMatrixCard
+        key="project"
+        projects={matrix}
+        onOpenProject={(slug) => {
+          requestProject(slug);
+          onOpen("projects");
+        }}
+        onOpenAll={() => onOpen("projects")}
+      />
+    ),
     <GithubCard key="github" data={gh} />,
   ].filter(Boolean);
 
@@ -87,19 +100,93 @@ export default function MobileSlider({ projects = [], onOpen }) {
   );
 }
 
-function ProjectCard({ project, onOpen }) {
+function ProjectMatrixCard({ projects, onOpenProject, onOpenAll }) {
+  const count = String(projects.length).padStart(2, "0");
+
   return (
-    <button type="button" onClick={onOpen} className={`${CARD} text-left`}>
-      <div className="relative h-48 w-full shrink-0 bg-indigo-500/20">
-        {project.image && <Image src={project.image} alt={project.title} fill sizes="300px" className="object-cover" />}
+    <div className={`${CARD} p-3`}>
+      <p className="truncate text-center font-mono text-[10px] tracking-[0.15em] text-cyan-200/80">
+        JIHAD SOYON // PROJECTS [{count}]
+      </p>
+
+      <div className="relative mt-3 flex min-h-0 flex-1 items-center justify-center">
+        {/* Connector lines: centre থেকে চার কোণে */}
+        <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {[
+            [20, 25],
+            [80, 25],
+            [20, 75],
+            [80, 75],
+          ].map(([x, y]) => (
+            <line
+              key={`${x}-${y}`}
+              x1="50"
+              y1="50"
+              x2={x}
+              y2={y}
+              stroke="rgba(34,211,238,0.35)"
+              strokeWidth="0.5"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+
+        <div className="relative grid grid-cols-2 gap-x-16 gap-y-8">
+          {projects.map((p) => (
+            <MatrixTile key={p.slug} project={p} onOpen={() => onOpenProject(p.slug)} />
+          ))}
+        </div>
+
+        {/* Centre hub */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-cyan-300/40 bg-[#0B1220]"
+        >
+          <span className="absolute inset-0 animate-[spin_14s_linear_infinite] rounded-full border border-dashed border-cyan-300/30" />
+          <span className="text-center font-mono text-[8px] leading-tight text-cyan-200">
+            PROJECTS
+            <br />
+            // {count}
+          </span>
+        </div>
       </div>
-      <div className="p-4">
-        <p className="text-lg font-bold text-white">{project.title}</p>
-        <p className="mt-2 line-clamp-4 text-xs text-white/65">{project.description}</p>
-        <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-cyan-300">
-          Case study <ArrowUpRight size={12} />
-        </p>
+
+      <button
+        type="button"
+        onClick={onOpenAll}
+        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 py-2.5 text-xs font-bold text-slate-900 active:scale-[0.98]"
+      >
+        ENTER PROJECT MATRIX
+        <ArrowRight size={14} />
+      </button>
+    </div>
+  );
+}
+
+function MatrixTile({ project, onOpen }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Open ${project.title} case study`}
+      className="w-24 rounded-xl border border-white/10 bg-white/[0.04] p-1.5 text-left shadow-lg transition active:scale-[0.97] hover:border-cyan-300/50"
+    >
+      <div className="relative h-16 w-full overflow-hidden rounded-lg bg-indigo-500/20">
+        {project.image && (
+          <Image src={project.image} alt={project.title} fill sizes="96px" className="object-cover" />
+        )}
+        {project.live && (
+          <span className="absolute right-1 top-1 rounded-full border border-emerald-400/40 bg-black/60 px-1.5 py-px text-[8px] font-semibold text-emerald-300">
+            LIVE
+          </span>
+        )}
       </div>
+      <p className="mt-1.5 truncate text-[11px] font-bold text-white">{project.title}</p>
+      {project.tagline && (
+        <span className="mt-1 inline-block max-w-full truncate rounded-full border border-cyan-300/30 bg-cyan-300/10 px-1.5 py-px text-[8px] text-cyan-200">
+          {project.tagline}
+        </span>
+      )}
     </button>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Globe, Play } from "lucide-react";
 import { Github } from "@/components/ui/BrandIcons";
+import { PROJECT_REQUEST_EVENT, takeProjectRequest } from "@/components/os/projectRequest";
 
 const FEATURED = "Featured";
 const ALL = "All";
@@ -42,17 +43,17 @@ function Carousel({ projects, index, onIndex }) {
   const n = projects.length;
 
   return (
-        <div className="relative h-[340px] overflow-hidden [perspective:1000px]">
+    <div className="relative h-[340px] overflow-hidden [perspective:1000px]">
       {projects.map((p, i) => {
         const offset = (i - index + n) % n;
         const pose =
           offset === 0
             ? POSE.center
             : offset === 1
-            ? POSE.right
-            : offset === n - 1
-            ? POSE.left
-            : POSE.hidden;
+              ? POSE.right
+              : offset === n - 1
+                ? POSE.left
+                : POSE.hidden;
         const isCenter = offset === 0;
 
         return (
@@ -64,9 +65,8 @@ function Carousel({ projects, index, onIndex }) {
             onClick={() => !isCenter && onIndex(i)}
             aria-label={isCenter ? `${p.title} (selected)` : `Show ${p.title}`}
             style={{ pointerEvents: offset > 1 && offset < n - 1 ? "none" : "auto" }}
-            className={`absolute left-1/2 top-0 h-full w-[44%] max-w-[300px] -translate-x-1/2 overflow-hidden rounded-xl border bg-black/40 shadow-2xl ${
-              isCenter ? "border-cyan-400/50" : "border-white/10"
-            }`}
+            className={`absolute left-1/2 top-0 h-full w-[44%] max-w-[300px] -translate-x-1/2 overflow-hidden rounded-xl border bg-black/40 shadow-2xl ${isCenter ? "border-cyan-400/50" : "border-white/10"
+              }`}
           >
             <div className="relative h-full w-full">
               <Cover project={p} sizes="300px" />
@@ -271,9 +271,20 @@ function CaseStudy({ project, body, onBack }) {
 }
 
 export default function ProjectsContent({ projects = [], caseStudies = {} }) {
+
   const [filter, setFilter] = useState(FEATURED);
   const [index, setIndex] = useState(0);
   const [activeSlug, setActiveSlug] = useState(null);
+  // Mobile card থেকে নির্দিষ্ট project খুলতে বলা হলে
+  useEffect(() => {
+    const apply = () => {
+      const slug = takeProjectRequest();
+      if (slug) setActiveSlug(slug);
+    };
+    apply();
+    window.addEventListener(PROJECT_REQUEST_EVENT, apply);
+    return () => window.removeEventListener(PROJECT_REQUEST_EVENT, apply);
+  }, []);
 
   const tabs = useMemo(() => {
     const roles = [...new Set(projects.map((p) => p.role).filter(Boolean))];
@@ -329,9 +340,8 @@ export default function ProjectsContent({ projects = [], caseStudies = {} }) {
                   setFilter(t);
                   setIndex(0);
                 }}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
-                  filter === t ? "bg-white/15 text-white" : "text-white/55 hover:text-white"
-                }`}
+                className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition ${filter === t ? "bg-white/15 text-white" : "text-white/55 hover:text-white"
+                  }`}
               >
                 {label}
               </button>
@@ -372,9 +382,8 @@ export default function ProjectsContent({ projects = [], caseStudies = {} }) {
                     type="button"
                     onClick={() => setIndex(i)}
                     aria-label={`Go to ${p.title}`}
-                    className={`h-1.5 rounded-full transition-all ${
-                      i === index ? "w-5 bg-cyan-300" : "w-1.5 bg-white/25 hover:bg-white/50"
-                    }`}
+                    className={`h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-cyan-300" : "w-1.5 bg-white/25 hover:bg-white/50"
+                      }`}
                   />
                 ))}
               </div>
